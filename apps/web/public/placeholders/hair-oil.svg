@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#ECE8E1"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#D6D0C6" stroke-width="1"/>
+  <rect x="184" y="128" width="32" height="40" rx="4" fill="#5A4D46"/>
+  <rect x="158" y="168" width="84" height="194" rx="12" fill="#B6AD90" fill-opacity="0.4" stroke="#7A725A" stroke-width="1.5"/>
+  <rect x="172" y="226" width="56" height="76" rx="3" fill="#FAF7F2" stroke="#DDD3C6" stroke-width="1"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Hair Oil</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#F1ECE4"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#DDD3C6" stroke-width="1"/>
+  <path d="M166 172 C196 208 214 258 214 294 C214 330 192 350 166 350 C140 350 118 330 118 294 C118 258 136 208 166 172 Z" fill="#C97B63" opacity="0.88"/>
+  <path d="M244 202 C268 232 282 272 282 302 C282 332 264 350 244 350 C224 350 206 332 206 302 C206 272 220 232 244 202 Z" fill="#E0B6A4" opacity="0.9"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Sponge Duo</text>
+</svg>

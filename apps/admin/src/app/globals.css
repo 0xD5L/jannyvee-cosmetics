@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@layer base {
+  html {
+    background-color: #f6f4f0;
+    color: #1e1714;
+    font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #f6f4f0;
+    color: #1e1714;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9e472a;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#F4EAE3"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#E2D1C6" stroke-width="1"/>
+  <rect x="174" y="132" width="52" height="96" rx="8" fill="#1E1714"/>
+  <rect x="176" y="228" width="48" height="134" rx="8" fill="#9E472A"/>
+  <rect x="184" y="260" width="32" height="66" rx="3" fill="#FAF7F2" opacity="0.9"/>
+  <line x1="190" y1="286" x2="210" y2="286" stroke="#9E472A" stroke-width="1.5"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Lip Gloss</text>
+</svg>

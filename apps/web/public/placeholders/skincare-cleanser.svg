@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#F1EBE1"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#DDD3C6" stroke-width="1"/>
+  <rect x="168" y="138" width="64" height="28" rx="6" fill="#5A4D46"/>
+  <rect x="150" y="166" width="100" height="196" rx="18" fill="#FFFFFF" stroke="#B9AC9C" stroke-width="1.5"/>
+  <rect x="166" y="218" width="68" height="82" rx="4" fill="#FAF7F2" stroke="#DDD3C6" stroke-width="1"/>
+  <line x1="178" y1="246" x2="222" y2="246" stroke="#9E472A" stroke-width="2"/>
+  <line x1="184" y1="262" x2="216" y2="262" stroke="#8C6B2F" stroke-width="1"/>
+  <line x1="188" y1="274" x2="212" y2="274" stroke="#B9AC9C" stroke-width="1"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Cleanser</text>
+</svg>

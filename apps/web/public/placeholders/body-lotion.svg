@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#ECE7DF"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#D8D0C4" stroke-width="1"/>
+  <rect x="182" y="106" width="36" height="16" rx="4" fill="#1E1714"/>
+  <rect x="192" y="122" width="16" height="24" fill="#5A4D46"/>
+  <rect x="150" y="110" width="36" height="8" rx="4" fill="#1E1714"/>
+  <path d="M142 186 Q142 152 200 152 Q258 152 258 186 L258 346 Q258 362 242 362 L158 362 Q142 362 142 346 Z" fill="#FFFFFF" stroke="#B9AC9C" stroke-width="1.5"/>
+  <rect x="160" y="218" width="80" height="92" rx="4" fill="#F7EAE4" stroke="#E7C6B9" stroke-width="1"/>
+  <line x1="176" y1="252" x2="224" y2="252" stroke="#9E472A" stroke-width="2"/>
+  <line x1="184" y1="270" x2="216" y2="270" stroke="#5A4D46" stroke-width="1"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Body Lotion</text>
+</svg>

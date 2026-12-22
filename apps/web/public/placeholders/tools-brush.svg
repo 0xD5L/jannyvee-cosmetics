@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#F0EAE2"/>
+  <rect x="24" y="24" width="352" height="452" fill="none" stroke="#DDD3C6" stroke-width="1"/>
+  <rect x="184" y="114" width="32" height="248" rx="10" fill="#7F5539"/>
+  <rect x="156" y="128" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="156" y="148" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="156" y="168" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="156" y="188" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="156" y="208" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="156" y="228" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="216" y="128" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="216" y="148" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="216" y="168" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <rect x="216" y="188" width="28" height="10" rx="3" fill="#5A4D46"/>
+  <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.5" fill="#786A62">PLACEHOLDER IMAGE</text>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#5A4D46">Brush &amp; Comb</text>
+</svg>
