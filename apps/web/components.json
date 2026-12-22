@@ -16,5 +16,8 @@
     "lib": "@/lib",
     "utils": "@jannyvee/ui/lib/utils",
     "ui": "@jannyvee/ui/components"
+  },
+  "registries": {
+    "@react-bits": "https://reactbits.dev/r/{name}.json"
   }
 }

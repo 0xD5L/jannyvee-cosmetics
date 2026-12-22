@@ -12,6 +12,7 @@ import {
 } from "@jannyvee/ui";
 import { CategoryTile } from "@/components/CategoryTile";
 import { FadeRise } from "@/components/MotionPrimitives";
+import ParticleRays from "@/components/ParticleRays";
 import { ProductCard } from "@/components/ProductCard";
 import { StoreMapBlock } from "@/components/StoreMapBlock";
 import {
@@ -40,15 +41,38 @@ export function HomeClient() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* Hero */}
-      <section className="grid gap-8 py-10 md:grid-cols-12 md:items-center md:py-16">
+      <section className="relative isolate left-1/2 w-screen -translate-x-1/2 overflow-hidden border-b border-border bg-espresso px-4 py-10 text-espresso-foreground md:py-16" aria-labelledby="hero-heading">
+        <ParticleRays
+          className="absolute inset-0 z-0"
+          style={{ width: "100%", height: "100%" }}
+          color="#33d9a1"
+          particleColor="#ffe597"
+          angle={-38}
+          spread={2.5}
+          particleCount={3500}
+          sparkle={1}
+          rippleStrength={1}
+          intro
+          intensity={0.9}
+          length={1.35}
+          originX={0.79}
+          rayCount={22}
+          particleSize={1.7}
+          speed={0.7}
+          hoverRadius={0.16}
+          rippleSpeed={1}
+          introDuration={1}
+          lightMode={false}
+        />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 md:grid-cols-12 md:items-center">
         <div className="md:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6B2F]">
             Rumukrushi · Port Harcourt
           </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-[#1E1714] sm:text-5xl lg:text-6xl">
+          <h1 id="hero-heading" className="mt-3 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-espresso-foreground sm:text-5xl lg:text-6xl">
             {settings.storeName}
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5A4D46]">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-espresso-foreground/80">
             Your local cosmetics store on Elelenwo Road by Mosque, beside Police
             Station. Browse our catalogue preview below, build your bag, and
             reach out directly to confirm stock and pickup.
@@ -64,15 +88,15 @@ export function HomeClient() {
             </Link>
             <a
               href={formatTelHref(settings.phone)}
-              className={buttonClasses({ variant: "outline", size: "lg" })}
+              className={buttonClasses({ variant: "secondary", size: "lg" })}
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               {settings.phone}
             </a>
           </div>
 
-          <p className="mt-5 flex items-center gap-2 text-xs text-[#5A4D46]">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9E472A]" aria-hidden="true" />
+          <p className="mt-5 flex items-center gap-2 text-xs text-espresso-foreground/70">
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
               {settings.addressLine}, {settings.city} {settings.postalCode}
             </span>
@@ -80,7 +104,7 @@ export function HomeClient() {
         </div>
 
         <div className="md:col-span-5">
-          <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#DDD3C6] bg-[#F1EBE1] p-3">
+          <div className="grid grid-cols-2 gap-3 rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
             <ImageFrame
               src="/placeholders/skincare-cleanser.svg"
               alt="Placeholder skincare product illustration"
@@ -96,9 +120,10 @@ export function HomeClient() {
               />
             </div>
           </div>
-          <p className="mt-2 text-center text-[11px] uppercase tracking-wider text-[#786A62]">
+          <p className="mt-2 text-center text-[11px] uppercase tracking-wider text-espresso-foreground/70">
             Placeholder visuals — replace with real store photos
           </p>
+        </div>
         </div>
       </section>
 

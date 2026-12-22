@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="flex min-h-screen flex-col bg-[#FAF7F2] text-[#1E1714] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#0f0c08] text-[#1E1714] antialiased">
         <JsonLd />
         <Providers>
           <SiteHeader />
