@@ -15,6 +15,10 @@ import {
   ErrorState,
   LoadingState,
   PriceTag,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
 } from "@jannyvee/ui";
 import { getRepositories } from "@/lib/data";
 
@@ -79,10 +83,10 @@ export default function AdminOverviewPage() {
   const publishedCount = products.filter((p) => p.status === "published").length;
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1E1714]">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">
             Overview
           </h1>
           <p className="mt-0.5 text-sm text-[#5A4D46]">
@@ -106,43 +110,51 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* KPI cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-lg border border-[#DDD3C6] bg-white p-4">
-          <p className="text-xs font-medium text-[#5A4D46]">Active products</p>
-          <p className="mt-1 tabular-nums text-2xl font-bold text-[#1E1714]">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <Card>
+          <CardHeader className="gap-1 pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Active products</CardTitle></CardHeader>
+          <CardContent>
+          <p className="tabular-nums text-3xl font-semibold tracking-tight">
             {products.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#5A4D46]">
+          <p className="mt-1 text-xs text-muted-foreground">
             {publishedCount} published
           </p>
-        </div>
-        <div className="rounded-lg border border-[#DDD3C6] bg-white p-4">
-          <p className="text-xs font-medium text-[#5A4D46]">Low stock</p>
-          <p className="mt-1 tabular-nums text-2xl font-bold text-[#8A5300]">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="gap-1 pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Low stock</CardTitle></CardHeader>
+          <CardContent>
+          <p className="tabular-nums text-3xl font-semibold tracking-tight text-warning">
             {lowStock.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#5A4D46]">At or below threshold</p>
-        </div>
-        <div className="rounded-lg border border-[#DDD3C6] bg-white p-4">
-          <p className="text-xs font-medium text-[#5A4D46]">Out of stock</p>
-          <p className="mt-1 tabular-nums text-2xl font-bold text-[#9B2C2C]">
+          <p className="mt-1 text-xs text-muted-foreground">At or below threshold</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="gap-1 pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Out of stock</CardTitle></CardHeader>
+          <CardContent>
+          <p className="tabular-nums text-3xl font-semibold tracking-tight text-destructive">
             {outOfStock.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#5A4D46]">Needs restock</p>
-        </div>
-        <div className="rounded-lg border border-[#DDD3C6] bg-white p-4">
-          <p className="text-xs font-medium text-[#5A4D46]">Recent orders</p>
-          <p className="mt-1 tabular-nums text-2xl font-bold text-[#1E1714]">
+          <p className="mt-1 text-xs text-muted-foreground">Needs restock</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="gap-1 pb-3"><CardTitle className="text-sm font-medium text-muted-foreground">Recent orders</CardTitle></CardHeader>
+          <CardContent>
+          <p className="tabular-nums text-3xl font-semibold tracking-tight">
             {orders.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#5A4D46]">Latest 5 logged</p>
-        </div>
+          <p className="mt-1 text-xs text-muted-foreground">Latest 5 logged</p>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Attention lists */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-lg border border-[#DDD3C6] bg-white">
-          <div className="flex items-center justify-between border-b border-[#E5DDD2] px-4 py-3">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between border-b py-4">
             <h2 className="text-sm font-semibold text-[#1E1714]">
               Stock Alerts
             </h2>
@@ -152,28 +164,28 @@ export default function AdminOverviewPage() {
             >
               View products →
             </Link>
-          </div>
+          </CardHeader>
           {lowStock.length === 0 && outOfStock.length === 0 ? (
-            <div className="p-4">
+            <CardContent className="pt-4">
               <EmptyState
                 title="All stocked up"
                 description="No active products are currently low or out of stock."
               />
-            </div>
+            </CardContent>
           ) : (
-            <ul className="divide-y divide-[#EFEAE2]">
+            <ul className="divide-y">
               {[...outOfStock, ...lowStock].slice(0, 8).map((prod) => {
                 const level = getStockLevel(prod);
                 return (
                   <li
                     key={prod.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
+                    className="flex items-center justify-between gap-3 px-6 py-3 text-sm"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-[#1E1714]">
+                      <p className="truncate font-medium text-foreground">
                         {prod.name}
                       </p>
-                      <p className="text-xs text-[#5A4D46]">
+                      <p className="text-xs text-muted-foreground">
                         Threshold: {prod.lowStockThreshold}
                       </p>
                     </div>
@@ -185,10 +197,10 @@ export default function AdminOverviewPage() {
               })}
             </ul>
           )}
-        </section>
+        </Card>
 
-        <section className="rounded-lg border border-[#DDD3C6] bg-white">
-          <div className="flex items-center justify-between border-b border-[#E5DDD2] px-4 py-3">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between border-b py-4">
             <h2 className="text-sm font-semibold text-[#1E1714]">
               Recent Orders
             </h2>
@@ -198,26 +210,26 @@ export default function AdminOverviewPage() {
             >
               View all →
             </Link>
-          </div>
+          </CardHeader>
           {orders.length === 0 ? (
-            <div className="p-4">
+            <CardContent className="pt-4">
               <EmptyState
                 title="No orders logged yet"
                 description="Record WhatsApp and walk-in orders from the Orders page."
               />
-            </div>
+            </CardContent>
           ) : (
-            <ul className="divide-y divide-[#EFEAE2]">
+            <ul className="divide-y">
               {orders.map((order) => (
                 <li
                   key={order.id}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
+                    className="flex items-center justify-between gap-3 px-6 py-3 text-sm"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-[#1E1714]">
+                      <p className="truncate font-medium text-foreground">
                       {order.customerName}
                     </p>
-                    <p className="text-xs text-[#5A4D46]">
+                      <p className="text-xs text-muted-foreground">
                       <span className="font-mono">{order.orderNumber}</span> ·{" "}
                       {order.channel === "whatsapp" ? "WhatsApp" : "Walk-in"} ·{" "}
                       {formatDate(order.createdAt)}
@@ -233,7 +245,7 @@ export default function AdminOverviewPage() {
               ))}
             </ul>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   );

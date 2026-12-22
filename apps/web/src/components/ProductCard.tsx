@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { getStockLevel, type Product } from "@jannyvee/shared";
-import { Badge, Button, ImageFrame, PriceTag } from "@jannyvee/ui";
+import { Badge, Button, Card, CardContent, ImageFrame, PriceTag } from "@jannyvee/ui";
 import { useBagStore } from "@/store/bag-store";
 
 export function ProductCard({
@@ -30,7 +30,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#DDD3C6] bg-white transition-colors hover:border-[#B9AC9C]">
+    <Card className="group h-full overflow-hidden py-0 transition-shadow hover:shadow-md">
       <Link
         href={`/shop/product?slug=${encodeURIComponent(product.slug)}`}
         className="block p-3 pb-0"
@@ -43,10 +43,10 @@ export function ProductCard({
         />
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
+      <CardContent className="flex flex-1 flex-col gap-0 px-4 pb-4 pt-3">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           {categoryName ? (
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#8C6B2F]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-brass">
               {categoryName.replace(/^\[Placeholder\]\s*/i, "")}
             </span>
           ) : null}
@@ -59,12 +59,12 @@ export function ProductCard({
 
         <Link
           href={`/shop/product?slug=${encodeURIComponent(product.slug)}`}
-          className="mt-1.5 text-sm font-semibold leading-snug text-[#1E1714] hover:text-[#9E472A]"
+          className="mt-1.5 text-sm font-semibold leading-snug text-card-foreground hover:text-primary"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 line-clamp-2 text-xs text-[#5A4D46]">
+        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
           {product.shortDescription}
         </p>
 
@@ -80,7 +80,7 @@ export function ProductCard({
             {stockLevel === "out_of_stock" ? "Unavailable" : "Add to bag"}
           </Button>
         </div>
-      </div>
-    </article>
+      </CardContent>
+    </Card>
   );
 }

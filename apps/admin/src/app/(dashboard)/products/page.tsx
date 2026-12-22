@@ -18,6 +18,12 @@ import {
   LoadingState,
   PriceTag,
   Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@jannyvee/ui";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ProductFormModal } from "@/components/ProductFormModal";
@@ -198,25 +204,19 @@ export default function AdminProductsPage() {
           description="Create a new product or adjust your search and status filter."
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#DDD3C6] bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-[#DDD3C6] bg-[#FAF7F2] text-xs font-semibold uppercase tracking-wider text-[#5A4D46]">
-                <tr>
-                  <th className="px-4 py-3">Product</th>
-                  <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3">Price</th>
-                  <th className="px-4 py-3">Stock</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EFEAE2]">
+        <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <Table className="min-w-[680px]">
+              <TableHeader className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+                <TableRow>
+                  <TableHead>Product</TableHead><TableHead>Category</TableHead><TableHead>Price</TableHead><TableHead>Stock</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filtered.map((prod) => {
                   const stockLevel = getStockLevel(prod);
                   return (
-                    <tr key={prod.id} className="hover:bg-[#FAF7F2]/60">
-                      <td className="px-4 py-3">
+                    <TableRow key={prod.id}>
+                      <TableCell>
                         <div className="flex items-center gap-3">
                           <div className="w-10 shrink-0">
                             <ImageFrame
@@ -236,14 +236,14 @@ export default function AdminProductsPage() {
                             ) : null}
                           </div>
                         </div>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-[#5A4D46]">
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
                         {categoryNameById.get(prod.categoryId) ?? "Unassigned"}
-                      </td>
-                      <td className="px-4 py-3">
+                      </TableCell>
+                      <TableCell>
                         <PriceTag amountNgn={prod.priceNgn} className="text-sm" />
-                      </td>
-                      <td className="px-4 py-3">
+                      </TableCell>
+                      <TableCell>
                         <Badge
                           tone={
                             stockLevel === "out_of_stock"
@@ -255,8 +255,8 @@ export default function AdminProductsPage() {
                         >
                           {prod.stockQty} in stock
                         </Badge>
-                      </td>
-                      <td className="px-4 py-3">
+                      </TableCell>
+                      <TableCell>
                         <Badge
                           tone={
                             prod.status === "published"
@@ -268,8 +268,8 @@ export default function AdminProductsPage() {
                         >
                           {prod.status}
                         </Badge>
-                      </td>
-                      <td className="px-4 py-3">
+                      </TableCell>
+                      <TableCell>
                         <div className="flex justify-end gap-1.5">
                           <Button
                             variant="outline"
@@ -305,13 +305,12 @@ export default function AdminProductsPage() {
                             </Button>
                           )}
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
         </div>
       )}
 

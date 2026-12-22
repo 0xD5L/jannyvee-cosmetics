@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { cn } from "@jannyvee/ui";
+import { Button, cn } from "@jannyvee/ui";
 import { getBagCount, useBagHydrated, useBagStore } from "@/store/bag-store";
 
 const NAV_LINKS = [
@@ -66,33 +66,36 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
+          <Button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label={`Open bag with ${bagCount} item${bagCount === 1 ? "" : "s"}`}
-            className="relative inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-md border border-[#DDD3C6] bg-white px-3 text-sm font-medium text-[#1E1714] transition-colors hover:border-[#9E472A] hover:text-[#9E472A] cursor-pointer"
+            variant="outline"
+            className="relative h-10 gap-2 border-border bg-card px-3"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Bag</span>
-            <span className="tabular-nums rounded-full bg-[#9E472A] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
+            <span className="tabular-nums rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-semibold leading-none text-primary-foreground">
               {bagCount}
             </span>
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-[#DDD3C6] bg-white text-[#1E1714] md:hidden cursor-pointer"
+            variant="outline"
+            size="icon"
+            className="md:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
       </div>
 
