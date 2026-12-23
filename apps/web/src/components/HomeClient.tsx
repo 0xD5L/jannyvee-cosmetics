@@ -14,6 +14,7 @@ import { AnimatedText, FadeRise, Stagger } from "@/components/MotionPrimitives";
 import ParticleRays from "@/components/ParticleRays";
 import { ProductCard } from "@/components/ProductCard";
 import { StoreMapBlock } from "@/components/StoreMapBlock";
+import { UiverseButton } from "@/components/UiverseButton";
 import {
   usePublicCategories,
   usePublicProducts,
@@ -41,7 +42,7 @@ export function HomeClient() {
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* Hero */}
       <section
-        className="relative isolate left-1/2 w-screen h-[93vh] -translate-x-1/2 overflow-hidden border-b border-border bg-espresso px-4 py-10 text-espresso-foreground md:py-16"
+        className="relative isolate left-1/2 -mt-16 h-[calc(93vh+4rem)] w-screen -translate-x-1/2 overflow-hidden border-b border-border bg-espresso px-4 py-10 text-espresso-foreground md:py-16"
         aria-labelledby="hero-heading"
       >
         <ParticleRays
@@ -84,13 +85,10 @@ export function HomeClient() {
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/shop"
-                className={buttonClasses({ variant: "primary", size: "lg" })}
-              >
+              <UiverseButton className="-mt-1" href="/shop">
                 Browse Catalogue
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </UiverseButton>
               <a
                 href={formatTelHref(settings.phone)}
                 className={buttonClasses({ variant: "secondary", size: "lg" })}

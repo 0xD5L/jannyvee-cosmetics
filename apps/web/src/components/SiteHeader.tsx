@@ -25,7 +25,7 @@ export function SiteHeader() {
   const bagCount = hydrated ? getBagCount(items) : 0;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DDD3C6] bg-[#FAF7F2]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 bg-transparent">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#1E1714] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
@@ -35,10 +35,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-baseline gap-2 font-display text-2xl font-semibold tracking-tight text-[#1E1714]"
+          className="flex items-baseline gap-2 font-display text-2xl font-semibold tracking-tight text-[#ffffff]"
         >
           <span>Jannyvee</span>
-          <span className="hidden font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#8C6B2F] sm:inline">
+          <span className="hidden font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#00ac1d] sm:inline">
             Cosmetics
           </span>
         </Link>
@@ -57,8 +57,8 @@ export function SiteHeader() {
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-[#9E472A]",
                   active
-                    ? "text-[#9E472A] underline decoration-[#9E472A] decoration-2 underline-offset-8"
-                    : "text-[#3E342E]"
+                    ? "text-[#008129] underline decoration-[#008129] decoration-2 underline-offset-8"
+                    : "text-[#fcfaf9]"
                 )}
               >
                 {link.label}
