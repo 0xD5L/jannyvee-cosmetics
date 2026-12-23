@@ -25,6 +25,7 @@ import {
   usePublicSettings,
 } from "@/hooks/usePublicCatalog";
 import { useBagStore } from "@/store/bag-store";
+import { AnimatedText, Reveal } from "@/components/MotionPrimitives";
 
 function ProductDetailContent() {
   const searchParams = useSearchParams();
@@ -173,7 +174,7 @@ function ProductDetailContent() {
         </div>
 
         {/* Details */}
-        <div className="md:col-span-6 md:pl-4">
+        <Reveal className="md:col-span-6 md:pl-4">
           <div className="flex flex-wrap items-center gap-2">
             {category ? (
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6B2F]">
@@ -186,7 +187,7 @@ function ProductDetailContent() {
           </div>
 
           <h1 className="mt-2 font-display text-3xl font-semibold leading-tight text-[#1E1714] sm:text-4xl">
-            {product.name}
+            <AnimatedText as="span">{product.name}</AnimatedText>
           </h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -270,7 +271,7 @@ function ProductDetailContent() {
               Or call {settings.phone}
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import { MapPin, Phone } from "lucide-react";
 import { formatTelHref, getGoogleMapsDirectionsUrl } from "@jannyvee/shared";
 import { buttonClasses } from "@jannyvee/ui";
 import { usePublicSettings } from "@/hooks/usePublicCatalog";
+import { AnimatedText, Reveal } from "@/components/MotionPrimitives";
 
 export default function AboutPage() {
   const { settings } = usePublicSettings();
@@ -19,10 +20,10 @@ export default function AboutPage() {
         About
       </p>
       <h1 className="mt-2 font-display text-4xl font-semibold text-[#1E1714] sm:text-5xl">
-        {settings.storeName}
+        <AnimatedText as="span">{settings.storeName}</AnimatedText>
       </h1>
 
-      <div className="mt-6 rounded-lg border border-[#DDD3C6] bg-white p-6">
+      <Reveal className="mt-6 rounded-lg border border-[#DDD3C6] bg-white p-6">
         <h2 className="font-display text-2xl font-semibold text-[#1E1714]">
           Verified Store Details
         </h2>
@@ -98,10 +99,10 @@ export default function AboutPage() {
             Browse Catalogue →
           </Link>
         </div>
-      </div>
+      </Reveal>
 
       {/* Clearly marked placeholder slots — no invented claims */}
-      <div className="mt-6 rounded-lg border border-dashed border-[#B9AC9C] bg-[#FAF7F2] p-6">
+      <Reveal className="mt-6 rounded-lg border border-dashed border-[#B9AC9C] bg-[#FAF7F2] p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6B2F]">
           Placeholder — Store Information To Be Supplied
         </p>
@@ -111,7 +112,7 @@ export default function AboutPage() {
           have not been verified by the store owner. Replace this block once the
           owner confirms the exact details they want published.
         </p>
-      </div>
+      </Reveal>
     </div>
   );
 }

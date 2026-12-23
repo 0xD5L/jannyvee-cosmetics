@@ -11,8 +11,13 @@ import {
   Input,
   LoadingState,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@jannyvee/ui";
 import { ProductCard } from "@/components/ProductCard";
+import { AnimatedText, Reveal, Stagger } from "@/components/MotionPrimitives";
 import {
   usePublicCategories,
   usePublicProducts,
@@ -57,7 +62,7 @@ function ShopCatalog() {
           Catalogue
         </p>
         <h1 className="mt-1 font-display text-4xl font-semibold text-[#1E1714] sm:text-5xl">
-          Shop
+          <AnimatedText as="span">Shop</AnimatedText>
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#5A4D46]">
           Prices are shown in Nigerian Naira (NGN). Current listings are labelled
@@ -67,7 +72,8 @@ function ShopCatalog() {
       </div>
 
       {/* Controls */}
-      <div className="mt-6 grid gap-3 sm:grid-cols-12">
+      <Reveal className="mt-6">
+      <div className="grid gap-3 sm:grid-cols-12">
         <div className="relative sm:col-span-5">
           <label htmlFor="shop-search" className="sr-only">
             Search products
@@ -101,17 +107,21 @@ function ShopCatalog() {
             Filter by category
           </label>
           <Select
-            id="shop-category"
-            value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
+            value={categoryId || "all"}
+            onValueChange={(value) => setCategoryId(value === "all" ? "" : value)}
             disabled={catLoading}
           >
-            <option value="">All categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
+            <SelectTrigger id="shop-category" className="w-full">
+              <SelectValue placeholder="All categories" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All categories</SelectItem>
+              {categories.map((cat) => (
+                <SelectItem key={cat.id} value={cat.id}>
                 {cat.name}
-              </option>
-            ))}
+                </SelectItem>
+              ))}
+            </SelectContent>
           </Select>
         </div>
 
@@ -120,17 +130,22 @@ function ShopCatalog() {
             Sort products
           </label>
           <Select
-            id="shop-sort"
             value={sort}
-            onChange={(e) => setSort(e.target.value as ProductSortOption)}
+            onValueChange={(value) => setSort(value as ProductSortOption)}
           >
-            <option value="featured">Sort: Featured</option>
-            <option value="price_asc">Price: Low to high</option>
-            <option value="price_desc">Price: High to low</option>
-            <option value="newest">Newest first</option>
+            <SelectTrigger id="shop-sort" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="featured">Sort: Featured</SelectItem>
+              <SelectItem value="price_asc">Price: Low to high</SelectItem>
+              <SelectItem value="price_desc">Price: High to low</SelectItem>
+              <SelectItem value="newest">Newest first</SelectItem>
+            </SelectContent>
           </Select>
         </div>
       </div>
+      </Reveal>
 
       {catError ? (
         <div className="mt-4">
@@ -187,7 +202,7 @@ function ShopCatalog() {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -195,7 +210,7 @@ function ShopCatalog() {
                 categoryName={categoryNameById.get(product.categoryId)}
               />
             ))}
-          </div>
+          </Stagger>
         )}
       </div>
     </div>

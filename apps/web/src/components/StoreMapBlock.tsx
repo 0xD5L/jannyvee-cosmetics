@@ -10,6 +10,7 @@ import {
   type PublicSettings,
 } from "@jannyvee/shared";
 import { buttonClasses } from "@jannyvee/ui";
+import { Reveal } from "@/components/MotionPrimitives";
 
 export function StoreMapBlock({
   settings,
@@ -40,7 +41,7 @@ export function StoreMapBlock({
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="flex flex-col justify-between rounded-lg border border-[#DDD3C6] bg-white p-6">
+      <Reveal className="flex flex-col justify-between rounded-lg border border-[#DDD3C6] bg-white p-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6B2F]">
             Visit the Store
@@ -106,10 +107,10 @@ export function StoreMapBlock({
             confirmed.
           </p>
         ) : null}
-      </div>
+      </Reveal>
 
       {showInteractiveMap ? (
-        <div className="overflow-hidden rounded-lg border border-[#DDD3C6] bg-[#F1EBE1]">
+        <Reveal className="overflow-hidden rounded-lg border border-[#DDD3C6] bg-[#F1EBE1]">
           {mapLoaded ? (
             <iframe
               title={`Map showing ${settings.storeName} in Rumukrushi, Port Harcourt`}
@@ -147,7 +148,7 @@ export function StoreMapBlock({
               </div>
             </div>
           )}
-        </div>
+        </Reveal>
       ) : null}
     </div>
   );

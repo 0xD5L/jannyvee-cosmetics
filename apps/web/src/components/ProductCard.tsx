@@ -4,6 +4,8 @@ import Link from "next/link";
 import { getStockLevel, type Product } from "@jannyvee/shared";
 import { Badge, Button, Card, CardContent, ImageFrame, PriceTag } from "@jannyvee/ui";
 import { useBagStore } from "@/store/bag-store";
+import { motion } from "motion/react";
+import { interactionTransition, revealVariants } from "@/lib/motion";
 
 export function ProductCard({
   product,
@@ -30,6 +32,7 @@ export function ProductCard({
   };
 
   return (
+    <motion.div variants={revealVariants} whileHover={{ y: -3 }} whileTap={{ scale: 0.99 }} transition={interactionTransition} className="h-full">
     <Card className="group h-full overflow-hidden py-0 transition-shadow hover:shadow-md">
       <Link
         href={`/shop/product?slug=${encodeURIComponent(product.slug)}`}
@@ -82,5 +85,6 @@ export function ProductCard({
         </div>
       </CardContent>
     </Card>
+    </motion.div>
   );
 }

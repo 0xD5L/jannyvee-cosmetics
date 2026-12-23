@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageTransition } from "@/components/MotionPrimitives";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -54,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <SiteHeader />
           <main id="main-content" className="flex-1">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />
         </Providers>

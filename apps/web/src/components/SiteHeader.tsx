@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { Button, cn } from "@jannyvee/ui";
 import { getBagCount, useBagHydrated, useBagStore } from "@/store/bag-store";
+import { interactionTransition, motionDurations } from "@/lib/motion";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -66,6 +68,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} transition={interactionTransition}>
           <Button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -79,7 +82,9 @@ export function SiteHeader() {
               {bagCount}
             </span>
           </Button>
+          </motion.div>
 
+          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} transition={interactionTransition}>
           <Button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -96,11 +101,17 @@ export function SiteHeader() {
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </Button>
+          </motion.div>
         </div>
       </div>
 
+      <AnimatePresence>
       {menuOpen ? (
-        <nav
+        <motion.nav
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: motionDurations.fast }}
           id="mobile-nav"
           aria-label="Mobile navigation"
           className="border-t border-[#DDD3C6] bg-[#FAF7F2] px-4 py-3 md:hidden"
@@ -138,8 +149,9 @@ export function SiteHeader() {
               </Link>
             </li>
           </ul>
-        </nav>
+        </motion.nav>
       ) : null}
+      </AnimatePresence>
     </header>
   );
 }

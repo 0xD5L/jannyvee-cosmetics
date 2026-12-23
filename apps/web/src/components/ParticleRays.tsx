@@ -419,8 +419,11 @@ export default function ParticleRays({
         pointer.y += (pointer.targetY - pointer.y) * follow;
         const target = hovering ? s.sparkle : 0;
         pointer.strength += (target - pointer.strength) * (1 - Math.exp(-dt * (target ? 18 : 10)));
-        for (let i = 0; i < waveCount; i++) waves[i * 4 + 2] += dt * Math.max(0.01, s.rippleSpeed);
-        while (waveCount && waves[2] > 2.2) {
+        for (let i = 0; i < waveCount; i++) {
+          const index = i * 4 + 2;
+          waves[index] = (waves[index] ?? 0) + dt * Math.max(0.01, s.rippleSpeed);
+        }
+        while (waveCount && (waves[2] ?? 0) > 2.2) {
           waves.copyWithin(0, 4);
           waveCount--;
         }
@@ -433,18 +436,18 @@ export default function ParticleRays({
 
       const bind = ({ program, u }: NonNullable<ReturnType<typeof createProgram>>) => {
         gl.useProgram(program);
-        gl.uniform2f(u.resolution, canvas.width, canvas.height);
-        gl.uniform2f(u.source, s.originX * aspect, 0);
-        gl.uniformMatrix2fv(u.rotation, false, rotation);
-        gl.uniform2f(u.scale, width, height);
-        gl.uniform1f(u.time, time);
-        gl.uniform1f(u.reveal, reveal);
-        gl.uniform1f(u.rays, Math.max(1, s.rayCount));
-        gl.uniform1f(u.intensity, Math.max(0, s.intensity));
-        gl.uniform3fv(u.tint, s.color);
-        gl.uniform1i(u.light, Number(s.lightMode));
-        gl.uniform1i(u.waveCount, waveCount);
-        if (waveCount) gl.uniform4fv(u.waves, waves);
+        gl.uniform2f(u.resolution ?? null, canvas.width, canvas.height);
+        gl.uniform2f(u.source ?? null, s.originX * aspect, 0);
+        gl.uniformMatrix2fv(u.rotation ?? null, false, rotation);
+        gl.uniform2f(u.scale ?? null, width, height);
+        gl.uniform1f(u.time ?? null, time);
+        gl.uniform1f(u.reveal ?? null, reveal);
+        gl.uniform1f(u.rays ?? null, Math.max(1, s.rayCount));
+        gl.uniform1f(u.intensity ?? null, Math.max(0, s.intensity));
+        gl.uniform3fv(u.tint ?? null, s.color);
+        gl.uniform1i(u.light ?? null, Number(s.lightMode));
+        gl.uniform1i(u.waveCount ?? null, waveCount);
+        if (waveCount) gl.uniform4fv(u.waves ?? null, waves);
       };
 
       gl.disable(gl.BLEND);
@@ -454,11 +457,11 @@ export default function ParticleRays({
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, s.lightMode ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
         bind(dust);
-        gl.uniform3fv(dust.u.dustColor, s.particleColor);
-        gl.uniform1f(dust.u.size, s.particleSize);
-        gl.uniform1f(dust.u.clock, clock);
+        gl.uniform3fv(dust.u.dustColor ?? null, s.particleColor);
+        gl.uniform1f(dust.u.size ?? null, s.particleSize);
+        gl.uniform1f(dust.u.clock ?? null, clock);
         gl.uniform4f(
-          dust.u.pointer,
+          dust.u.pointer ?? null,
           pointer.x * aspect,
           pointer.y,
           Math.max(0.0001, s.hoverRadius * Math.min(1, aspect)),

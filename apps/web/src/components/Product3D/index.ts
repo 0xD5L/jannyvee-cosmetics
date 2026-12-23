@@ -1,0 +1,1 @@
+export { Product3D } from "./Product3D";

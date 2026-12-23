@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@jannyvee/shared";
+import { motion } from "motion/react";
+import { interactionTransition, revealVariants } from "@/lib/motion";
 
 export function CategoryTile({ category }: { category: Category }) {
   const displayName = category.name.replace(/^\[Placeholder\]\s*/i, "");
 
   return (
+    <motion.div variants={revealVariants} whileHover={{ y: -3 }} whileTap={{ scale: 0.99 }} transition={interactionTransition}>
     <Link
       href={`/shop?category=${encodeURIComponent(category.id)}`}
       className="group flex flex-col justify-between rounded-lg border border-[#DDD3C6] bg-white p-5 transition-colors hover:border-[#9E472A] hover:bg-[#FAF7F2]"
@@ -36,5 +39,6 @@ export function CategoryTile({ category }: { category: Category }) {
         ) : null}
       </div>
     </Link>
+    </motion.div>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
+import { motionDurations, motionEasings, revealVariants, staggerVariants } from "@/lib/motion";
 import { Minus, Plus, Trash2, X } from "lucide-react";
 import {
   Button,
@@ -52,7 +53,7 @@ export function BagDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: motionDurations.fast }}
             onClick={() => setDrawerOpen(false)}
             className="absolute inset-0 bg-[#1E1714]/50 cursor-pointer"
           />
@@ -61,7 +62,7 @@ export function BagDrawer() {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: motionDurations.normal, ease: motionEasings.standard }}
             className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF7F2] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[#DDD3C6] px-5 py-4">
@@ -100,9 +101,9 @@ export function BagDrawer() {
                   </Link>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#E5DDD2]">
+                <motion.ul variants={staggerVariants} initial="hidden" animate="visible" className="divide-y divide-[#E5DDD2]">
                   {items.map((item) => (
-                    <li key={item.productId} className="flex gap-3 py-4">
+                    <motion.li key={item.productId} variants={revealVariants} className="flex gap-3 py-4">
                       <div className="w-18 shrink-0">
                         <ImageFrame
                           src={item.imageUrl}
@@ -158,9 +159,9 @@ export function BagDrawer() {
                           </button>
                         </div>
                       </div>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               )}
             </div>
 
@@ -177,7 +178,7 @@ export function BagDrawer() {
                   <Link
                     href="/bag"
                     onClick={() => setDrawerOpen(false)}
-                    className={buttonClasses({ variant: "primary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", className: "w-full" })}
                   >
                     Review Bag &amp; Order via WhatsApp
                   </Link>

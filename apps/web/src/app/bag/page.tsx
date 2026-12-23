@@ -24,6 +24,9 @@ import {
   useBagHydrated,
   useBagStore,
 } from "@/store/bag-store";
+import { AnimatedText, Reveal } from "@/components/MotionPrimitives";
+import { motion } from "motion/react";
+import { revealVariants, staggerVariants } from "@/lib/motion";
 
 export default function BagPage() {
   const { settings } = usePublicSettings();
@@ -72,7 +75,7 @@ export default function BagPage() {
           WhatsApp Checkout
         </p>
         <h1 className="mt-1 font-display text-4xl font-semibold text-[#1E1714] sm:text-5xl">
-          Your Bag
+          <AnimatedText as="span">Your Bag</AnimatedText>
         </h1>
         <p className="mt-2 text-sm text-[#5A4D46]">
           Saved locally on this device. No online payment is taken — sending your
@@ -99,9 +102,9 @@ export default function BagPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Bag items */}
           <div className="lg:col-span-7">
-            <ul className="divide-y divide-[#DDD3C6] rounded-lg border border-[#DDD3C6] bg-white">
+            <motion.ul variants={staggerVariants} initial="hidden" animate="visible" className="divide-y divide-[#DDD3C6] rounded-lg border border-[#DDD3C6] bg-white">
               {items.map((item) => (
-                <li key={item.productId} className="flex gap-4 p-4">
+                <motion.li key={item.productId} variants={revealVariants} className="flex gap-4 p-4">
                   <Link
                     href={`/shop/product?slug=${encodeURIComponent(item.slug)}`}
                     className="w-20 shrink-0"
@@ -168,9 +171,9 @@ export default function BagPage() {
                       </button>
                     </div>
                   </div>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
 
             <div className="mt-3 flex justify-end">
               <Button variant="ghost" size="sm" onClick={clearBag}>
@@ -180,7 +183,7 @@ export default function BagPage() {
           </div>
 
           {/* Checkout panel */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <div className="rounded-lg border border-[#DDD3C6] bg-white p-5">
               <h2 className="font-display text-2xl font-semibold text-[#1E1714]">
                 Order Inquiry Summary
@@ -231,7 +234,7 @@ export default function BagPage() {
                     className={buttonClasses({
                       variant: "primary",
                       size: "lg",
-                      fullWidth: true,
+                      className: "w-full",
                     })}
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -252,7 +255,7 @@ export default function BagPage() {
                   className={buttonClasses({
                     variant: "ghost",
                     size: "sm",
-                    fullWidth: true,
+                    className: "w-full",
                   })}
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
@@ -269,7 +272,7 @@ export default function BagPage() {
                 </pre>
               </details>
             </div>
-          </div>
+          </Reveal>
         </div>
       )}
     </div>
